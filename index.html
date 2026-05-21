@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#8fb9ff" />
+  <meta name="description" content="心情溫度計 PHQ-9：溫和、私密的情緒健康自評網站。" />
+  <title>心情溫度計 PHQ-9</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="返回首頁">
+      <img src="assets/icon.svg" alt="" />
+      <div>
+        <strong>心情溫度計</strong>
+        <small>PHQ-9</small>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#home">首頁</a>
+      <a href="#quiz">自評</a>
+      <a href="#help">支援</a>
+      <a href="#emergency" class="urgent-link">緊急</a>
+      <button id="themeToggle" class="ghost-btn" type="button" aria-label="切換深色模式">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active hero-page">
+      <div class="hero-card glass">
+        <div class="badge">約 3 分鐘 · 本機私隱儲存 · 非診斷工具</div>
+        <h1>最近的你，還好嗎？</h1>
+        <p class="lead">透過 PHQ-9 自評工具，簡單了解自己的情緒狀態，並在需要時尋找合適支援。</p>
+        <div class="cta-row">
+          <a class="primary-btn" href="#quiz">開始評估</a>
+          <a class="secondary-btn" href="#help">先看看支援資源</a>
+        </div>
+        <div class="breathing-orb" aria-label="呼吸動畫">
+          <span>吸氣</span>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="mini-card">
+          <h3>PHQ-9 是甚麼？</h3>
+          <p>PHQ-9 是常用的情緒健康篩查工具，幫助你回顧過去兩星期的情緒與生活狀態。</p>
+        </article>
+        <article class="mini-card">
+          <h3>私隱聲明</h3>
+          <p>你的答案只儲存在本裝置的瀏覽器內，不會上載到伺服器。你可隨時清除紀錄。</p>
+        </article>
+        <article class="mini-card warning">
+          <h3>重要提醒</h3>
+          <p>本工具不能取代醫生、臨床心理學家、社工或輔導員的專業評估。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz" class="page">
+      <div class="quiz-shell">
+        <div class="quiz-head glass">
+          <div>
+            <p class="eyebrow">PHQ-9 自評</p>
+            <h2>請按過去兩星期的情況作答</h2>
+            <p>沒有標準答案，按最接近你的感受選擇便可以。</p>
+          </div>
+          <div class="progress-wrap" aria-label="作答進度">
+            <div id="progressText">0 / 9</div>
+            <div class="progress"><span id="progressBar"></span></div>
+          </div>
+        </div>
+
+        <form id="quizForm" class="question-list"></form>
+
+        <div id="safetyNotice" class="safety-notice hidden">
+          <h3>請不要獨自面對</h3>
+          <p>如果你最近出現傷害自己的念頭，你值得被關心與幫助。請盡快聯絡可信任的人，或使用下方緊急支援。</p>
+          <div class="cta-row">
+            <a href="#emergency" class="primary-btn">查看緊急支援</a>
+            <a href="tel:999" class="secondary-btn">立即致電 999</a>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="resetBtn" class="ghost-btn" type="button">重新填寫</button>
+          <button id="submitBtn" class="primary-btn" type="submit" form="quizForm" disabled>查看結果</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="page">
+      <div id="resultPanel" class="result-panel glass"></div>
+    </section>
+
+    <section id="help" class="page">
+      <div class="section-heading">
+        <p class="eyebrow">Help & Support</p>
+        <h2>幫助與支援</h2>
+        <p>以下以「賽馬會樂齡同行計劃」及「聖匠堂長者地區中心求助」為重點。若分數較高，建議向社工求助；分數較低亦可向中心分享結果，了解情緒健康資訊並換取小禮物。服務時間及聯絡方法可能更新，請以相關機構官方資料為準。</p>
+      </div>
+      <div id="supportCards" class="support-grid"></div>
+
+      <div class="wellness-grid">
+        <article class="mini-card">
+          <h3>情緒紀錄</h3>
+          <p>每天用一個 emoji 記錄心情，觀察自己的變化。</p>
+          <div class="mood-row" id="moodButtons"></div>
+          <textarea id="moodNote" placeholder="今天想記低甚麼？例如：睡得差、工作壓力、見了朋友……"></textarea>
+          <button id="saveMoodBtn" class="secondary-btn" type="button">儲存今天心情</button>
+          <div id="moodHistory" class="mood-history"></div>
+        </article>
+
+        <article class="mini-card breathe-card">
+          <h3>4-4-4 呼吸練習</h3>
+          <p>吸氣 4 秒、停留 4 秒、呼氣 4 秒。跟著圓圈慢慢來。</p>
+          <div class="breathing-orb big" id="breathOrb"><span id="breathText">吸氣</span></div>
+          <button id="breathBtn" class="secondary-btn" type="button">開始 / 暫停</button>
+        </article>
+
+        <article class="mini-card">
+          <h3>自我照顧提示</h3>
+          <ul class="care-list">
+            <li><strong>睡眠：</strong>固定起床時間，睡前減少滑手機。</li>
+            <li><strong>飲食：</strong>先保持規律，不需要一下子做到完美。</li>
+            <li><strong>運動：</strong>每天 10 分鐘步行也算開始。</li>
+            <li><strong>社交：</strong>找一個安全的人說一句「我最近有點累」。</li>
+            <li><strong>正念：</strong>留意 5 件看見的東西，把自己帶回當下。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="emergency" class="page">
+      <div class="emergency-card glass">
+        <p class="eyebrow danger">Immediate Support</p>
+        <h2>如果你有即時危險，請立即求助</h2>
+        <p class="lead">如你正在考慮傷害自己、感到無法保持安全，請立即致電 999，或前往最近的急症室。不要獨自承受。</p>
+        <div class="emergency-actions">
+          <a class="danger-btn" href="tel:999">致電 999</a>
+          <a class="primary-btn" href="tel:18111">18111 精神健康支援熱線</a>
+          <a class="secondary-btn" href="tel:24667350">醫管局精神健康專線</a>
+          <a class="secondary-btn" href="https://heart-eta-ashen.vercel.app/" target="_blank" rel="noopener">開啟 AI 情緒陪伴</a>
+        </div>
+      </div>
+      <div id="emergencyList" class="support-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> 心情溫度計 PHQ-9 · 本工具只供自我覺察及健康教育用途。</p>
+  </footer>
+
+  <template id="resultTemplate"></template>
+  <script src="script.js"></script>
+</body>
+</html>
